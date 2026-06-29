@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✨ EVENTIX — Crafting Unforgettable Experiences</title>
+  <meta name="description" content="EVENTIX is a premium event management company specializing in weddings, corporate events, concerts, and more. Get a free quote today.">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0B0C10',
+            gold: '#D4AF37',
+            purple: { accent: '#7B2CBF' },
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Custom global CSS (will be created later) -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body class="font-body bg-white text-midnight">
+
+  <!-- Header placeholder -->
+  <div id="header"></div>
+
+  <!-- Hero Section -->
+  <section class="relative h-screen overflow-hidden flex items-center justify-center text-center text-white">
+    <video autoplay muted loop poster="https://picsum.photos/seed/event/1920/1080" class="absolute top-1/2 left-1/2 min-w-full min-h-full -translate-x-1/2 -translate-y-1/2 object-cover z-[-2]">
+      <source src="assets/videos/hero.mp4" type="video/mp4">
+    </video>
+    <div class="absolute inset-0 bg-midnight/60 z-[-1]"></div>
+    <div class="relative z-10 px-4">
+      <h1 class="font-heading text-5xl md:text-7xl font-bold mb-6 drop-shadow-lg">✨ Every Celebration Deserves Perfection</h1>
+      <p class="text-xl md:text-2xl mb-10 font-light">We craft unforgettable experiences tailored to your dreams.</p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href="services.html" class="bg-gold text-midnight px-8 py-3 rounded-full font-semibold hover:scale-105 transition-transform shadow-lg">Explore Services</a>
+        <a href="contact.html" class="border-2 border-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-midnight transition-all">Get Free Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Stats -->
+  <section class="py-20 px-6 md:px-20">
+    <div class="max-w-6xl mx-auto text-center">
+      <h2 class="font-heading text-4xl md:text-5xl font-semibold mb-6">Our Story</h2>
+      <p class="text-lg text-gray-700 max-w-3xl mx-auto mb-12">Founded with a passion for turning moments into memories, EVENTIX has been the trusted partner for over 500+ events. From intimate weddings to grand corporate galas, we bring creativity, precision, and a touch of magic to every occasion.</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-5xl font-heading font-bold text-purple-accent" id="count1">500+</h3>
+          <p class="text-gray-600">Events</p>
+        </div>
+        <div>
+          <h3 class="text-5xl font-heading font-bold text-purple-accent" id="count2">8</h3>
+          <p class="text-gray-600">Years Experience</p>
+        </div>
+        <div>
+          <h3 class="text-5xl font-heading font-bold text-purple-accent" id="count3">1200+</h3>
+          <p class="text-gray-600">Happy Clients</p>
+        </div>
+        <div>
+          <h3 class="text-5xl font-heading font-bold text-purple-accent" id="count4">35</h3>
+          <p class="text-gray-600">Team Members</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Services -->
+  <section class="bg-gray-50 py-20 px-6 md:px-20">
+    <h2 class="font-heading text-4xl md:text-5xl font-semibold text-center mb-16">Our Signature Services</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+      <!-- Wedding -->
+      <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 transition-transform">
+        <img src="https://picsum.photos/seed/wedding/800/600" alt="Wedding" class="w-full h-56 object-cover">
+        <div class="p-6">
+          <h4 class="font-heading text-2xl font-semibold text-purple-accent">💍 Weddings</h4>
+          <p class="text-gray-600 mt-2">Luxurious ceremonies with breathtaking decor.</p>
+        </div>
+      </div>
+      <!-- Birthday -->
+      <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 transition-transform">
+        <img src="https://picsum.photos/seed/birthday/800/600" alt="Birthday" class="w-full h-56 object-cover">
+        <div class="p-6">
+          <h4 class="font-heading text-2xl font-semibold text-purple-accent">🎂 Birthdays</h4>
+          <p class="text-gray-600 mt-2">Fun themes, entertainment, and sweet surprises.</p>
+        </div>
+      </div>
+      <!-- Corporate -->
+      <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 transition-transform">
+        <img src="https://picsum.photos/seed/corporate/800/600" alt="Corporate" class="w-full h-56 object-cover">
+        <div class="p-6">
+          <h4 class="font-heading text-2xl font-semibold text-purple-accent">🏢 Corporate</h4>
+          <p class="text-gray-600 mt-2">Professional events that impress stakeholders.</p>
+        </div>
+      </div>
+      <!-- Concerts -->
+      <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 transition-transform">
+        <img src="https://picsum.photos/seed/concert/800/600" alt="Concert" class="w-full h-56 object-cover">
+        <div class="p-6">
+          <h4 class="font-heading text-2xl font-semibold text-purple-accent">🎤 Concerts</h4>
+          <p class="text-gray-600 mt-2">Full-scale production with top-notch sound & light.</p>
+        </div>
+      </div>
+      <!-- College Festivals -->
+      <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 transition-transform">
+        <img src="https://picsum.photos/seed/college/800/600" alt="College" class="w-full h-56 object-cover">
+        <div class="p-6">
+          <h4 class="font-heading text-2xl font-semibold text-purple-accent">🎓 College Fests</h4>
+          <p class="text-gray-600 mt-2">High-energy campus events, managed flawlessly.</p>
+        </div>
+      </div>
+      <!-- Product Launches -->
+      <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 transition-transform">
+        <img src="https://picsum.photos/seed/productlaunch/800/600" alt="Product Launch" class="w-full h-56 object-cover">
+        <div class="p-6">
+          <h4 class="font-heading text-2xl font-semibold text-purple-accent">🚀 Product Launches</h4>
+          <p class="text-gray-600 mt-2">Grand unveilings that create buzz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="py-20 px-6 md:px-20">
+    <h2 class="font-heading text-4xl md:text-5xl font-semibold text-center mb-16">Why EVENTIX?</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto text-center">
+      <div class="p-8 bg-white rounded-xl shadow-md">
+        <span class="text-4xl">👨‍👩‍👧‍👦</span>
+        <h4 class="font-heading text-xl font-semibold mt-4">Professional Team</h4>
+        <p class="text-gray-600 mt-2">35+ creative experts dedicated to your event.</p>
+      </div>
+      <div class="p-8 bg-white rounded-xl shadow-md">
+        <span class="text-4xl">💡</span>
+        <h4 class="font-heading text-xl font-semibold mt-4">Creative Ideas</h4>
+        <p class="text-gray-600 mt-2">Innovative concepts that wow your guests.</p>
+      </div>
+      <div class="p-8 bg-white rounded-xl shadow-md">
+        <span class="text-4xl">💰</span>
+        <h4 class="font-heading text-xl font-semibold mt-4">Affordable Packages</h4>
+        <p class="text-gray-600 mt-2">Transparent pricing without hidden costs.</p>
+      </div>
+      <div class="p-8 bg-white rounded-xl shadow-md">
+        <span class="text-4xl">⏱️</span>
+        <h4 class="font-heading text-xl font-semibold mt-4">On-Time Delivery</h4>
+        <p class="text-gray-600 mt-2">We respect your timeline, every time.</p>
+      </div>
+      <div class="p-8 bg-white rounded-xl shadow-md">
+        <span class="text-4xl">📞</span>
+        <h4 class="font-heading text-xl font-semibold mt-4">24×7 Support</h4>
+        <p class="text-gray-600 mt-2">Round-the-clock assistance before & during event.</p>
+      </div>
+      <div class="p-8 bg-white rounded-xl shadow-md">
+        <span class="text-4xl">🏛️</span>
+        <h4 class="font-heading text-xl font-semibold mt-4">Premium Decorations</h4>
+        <p class="text-gray-600 mt-2">Luxurious setups with gold & floral elegance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Video -->
+  <section class="py-20 bg-gray-50">
+    <h2 class="font-heading text-4xl md:text-5xl font-semibold text-center mb-12">Watch Us in Action</h2>
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="aspect-w-16 aspect-h-9 rounded-xl overflow-hidden shadow-2xl">
+        <iframe width="100%" height="450" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="EVENTIX Showreel" frameborder="0" allowfullscreen class="w-full h-full"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+<section class="py-20 px-6 md:px-20">
+  <h2 class="font-heading text-4xl md:text-5xl font-semibold text-center mb-12">What Our Clients Say</h2>
+  <div id="testimonialsCarousel" class="carousel flex gap-6 overflow-x-auto pb-4 max-w-7xl mx-auto">
+    <!-- Dynamic slides will be injected here -->
+    <p class="text-center text-gray-500 w-full">Loading testimonials...</p>
+  </div>
+</section>
+
+  <!-- CTA Banner -->
+  <section class="bg-gradient-to-r from-midnight to-purple-accent py-20 text-center text-white">
+    <h2 class="font-heading text-4xl md:text-6xl font-bold mb-6">Let's Create Something Amazing Together</h2>
+    <a href="contact.html" class="inline-block bg-gold text-midnight px-10 py-4 rounded-full font-semibold text-lg hover:scale-105 transition-transform shadow-xl">Get Free Quote</a>
+  </section>
+
+  <!-- Footer placeholder -->
+  <div id="footer"></div>
+
+  <!-- Scripts -->
+  <script src="js/fetch.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+  (async function() {
+    const carousel = document.getElementById('testimonialsCarousel');
+    if (!carousel) return;
+
+    try {
+      const res = await fetch('data/testimonials.json');
+      if (!res.ok) throw new Error('Could not load testimonials');
+      const testimonials = await res.json();
+
+      // Build slides
+      carousel.innerHTML = testimonials.map(t => `
+        <div class="min-w-[300px] bg-white p-6 rounded-xl shadow-lg flex flex-col justify-between">
+          <p class="text-gray-700 italic mb-4">"${t.text}"</p>
+          <div class="flex items-center gap-3 mt-auto">
+            <img src="${t.image}" alt="${t.name}" class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <h5 class="font-semibold text-purple-accent">— ${t.name}</h5>
+              <div class="text-yellow-500 text-sm">${'⭐'.repeat(t.rating)}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Simple auto‑slide (carousel.js can be enhanced, but this is standalone)
+      let currentIndex = 0;
+      const slides = carousel.querySelectorAll('.carousel > div');
+      const totalSlides = slides.length;
+
+      // Create dots
+      const dotsContainer = document.createElement('div');
+      dotsContainer.className = 'flex justify-center gap-2 mt-6';
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.className = 'w-3 h-3 rounded-full bg-gray-300 transition';
+        dot.setAttribute('aria-label', `Testimonial ${idx + 1}`);
+        dot.addEventListener('click', () => goToSlide(idx));
+        dotsContainer.appendChild(dot);
+      });
+      carousel.parentNode.insertBefore(dotsContainer, carousel.nextSibling);
+      const dots = dotsContainer.querySelectorAll('button');
+
+      const goToSlide = (index) => {
+        currentIndex = index;
+        const slideWidth = slides[0].offsetWidth + 24; // 24px gap
+        carousel.scrollTo({ left: slideWidth * currentIndex, behavior: 'smooth' });
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('bg-gold', i === currentIndex);
+          dot.classList.toggle('bg-gray-300', i !== currentIndex);
+        });
+      };
+
+      // Auto advance every 4s
+      setInterval(() => {
+        currentIndex = (currentIndex + 1) % totalSlides;
+        goToSlide(currentIndex);
+      }, 4000);
+
+      // Initialise
+      goToSlide(0);
+    } catch (error) {
+      carousel.innerHTML = '<p class="text-center text-red-500 w-full">Unable to load testimonials.</p>';
+      console.error(error);
+    }
+  })();
+</script>
+</body>
+</html>

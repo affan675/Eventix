@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Services — EVENTIX</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0B0C10',
+            gold: '#D4AF37',
+            purple: { accent: '#7B2CBF' },
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/services.css">
+</head>
+<body class="font-body bg-white text-midnight">
+  <div id="header"></div>
+
+  <section class="py-20 px-6 md:px-20">
+    <h1 class="font-heading text-5xl md:text-6xl font-bold text-center mb-20">🎉 Our Services</h1>
+    <!-- Dynamic services will be inserted here -->
+    <div id="servicesContainer" class="max-w-7xl mx-auto space-y-24">
+      <!-- Loading spinner (optional) -->
+      <p class="text-center text-gray-500">Loading services...</p>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+  <script src="js/fetch.js"></script>
+  <script>
+    // Fetch and render services
+    (async function() {
+      const container = document.getElementById('servicesContainer');
+      try {
+        const res = await fetch('data/services.json');
+        if (!res.ok) throw new Error('Failed to load services');
+        const services = await res.json();
+        container.innerHTML = ''; // Clear loading
+
+        services.forEach((service, index) => {
+          const isEven = index % 2 === 0;
+          const row = document.createElement('div');
+          row.className = `flex flex-col ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-12`;
+
+          row.innerHTML = `
+            <div class="md:w-1/2">
+              <img src="${service.image}" alt="${service.title}" class="rounded-2xl shadow-xl w-full">
+            </div>
+            <div class="md:w-1/2">
+              <h2 class="font-heading text-3xl font-semibold mb-4">${service.icon} ${service.title}</h2>
+              <p class="text-gray-700 mb-6">${service.description}</p>
+              <a href="service-details.html?service=${service.id}" class="inline-block bg-gold text-midnight px-6 py-3 rounded-full font-semibold hover:scale-105 transition-transform">View Packages →</a>
+            </div>
+          `;
+          container.appendChild(row);
+        });
+      } catch (error) {
+        container.innerHTML = '<p class="text-center text-red-500">Failed to load services. Please try again later.</p>';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>

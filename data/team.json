@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "name": "Affan Adil",
+    "role": "CEO & Founder",
+    "photo": "https://picsum.photos/seed/team1/400/400",
+    "bio": "Visionary leader with 10+ years in luxury events. Started EVENTIX from a small office to a national brand.",
+    "skills": ["Leadership", "Strategy", "Client Relations"],
+    "experience": "10+ years"
+  },
+  {
+    "id": 2,
+    "name": "Meera Patel",
+    "role": "Creative Director",
+    "photo": "https://picsum.photos/seed/team2/400/400",
+    "bio": "Award‑winning designer known for breathtaking floral installations and innovative themes.",
+    "skills": ["Design", "Floral Art", "Concept Creation"],
+    "experience": "8 years"
+  },
+  {
+    "id": 3,
+    "name": "Swarup Mallick",
+    "role": "Head of Operations",
+    "photo": "https://picsum.photos/seed/team3/400/400",
+    "bio": "Logistics guru ensuring every event runs on time and within budget. Calm under pressure.",
+    "skills": ["Logistics", "Vendor Management", "Crisis Handling"],
+    "experience": "7 years"
+  },
+  {
+    "id": 4,
+    "name": "Priya Singh",
+    "role": "Lead Photographer",
+    "photo": "https://picsum.photos/seed/team4/400/400",
+    "bio": "Capturing candid moments that tell your story. Her work has been featured in top wedding magazines.",
+    "skills": ["Photography", "Cinematography", "Editing"],
+    "experience": "6 years"
+  },
+  {
+    "id": 5,
+    "name": "Lisan Sarkar",
+    "role": "Senior Coordinator",
+    "photo": "https://picsum.photos/seed/team5/400/400",
+    "bio": "Client whisperer with a knack for solving last‑minute surprises with a smile.",
+    "skills": ["Client Relations", "Problem Solving", "Timeline Management"],
+    "experience": "5 years"
+  },
+  {
+    "id": 6,
+    "name": "Karan Mehta",
+    "role": "Technical Director",
+    "photo": "https://picsum.photos/seed/team6/400/400",
+    "bio": "Sound, lighting, and SFX wizard. Transforms venues into immersive experiences.",
+    "skills": ["Audio Engineering", "Lighting Design", "SFX"],
+    "experience": "9 years"
+  }
+]

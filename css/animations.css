@@ -1,0 +1,58 @@
+/* animations.css – Scroll‑triggered and micro‑interactions */
+
+/* Keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* Utility classes (applied by JS) */
+.animate-hidden {
+  opacity: 0;
+  transition: all 0.8s ease;
+}
+.animate-visible {
+  opacity: 1;
+}
+
+/* Specific animation classes */
+.fade-up {
+  animation: fadeInUp 0.8s ease forwards;
+}
+.slide-left {
+  animation: slideInLeft 0.8s ease forwards;
+}
+
+/* Floating WhatsApp pulse effect */
+.whatsapp-float {
+  animation: pulse 2s infinite;
+}
+
+/* Staggered children can use opacity/transform */
+.stagger-child {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}

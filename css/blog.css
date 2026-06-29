@@ -1,0 +1,30 @@
+/* blog.css – Blog page styling */
+
+/* Blog card image zoom effect */
+.blog-card img {
+  transition: transform 0.4s ease;
+}
+.blog-card:hover img {
+  transform: scale(1.03);
+}
+
+/* Category filter button active state (enhanced) */
+.category-filter.bg-gold {
+  font-weight: 600;
+}
+
+/* Blog search input focus */
+#blogSearch:focus {
+  border-color: #D4AF37;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+/* Article content spacing */
+.prose h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+}
+.prose h3 {
+  color: #7B2CBF;
+  font-family: 'Poppins', sans-serif;
+}

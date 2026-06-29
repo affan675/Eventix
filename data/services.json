@@ -1,0 +1,52 @@
+[
+  {
+    "id": "wedding",
+    "icon": "💍",
+    "title": "Wedding Planning",
+    "tagline": "Where love stories become grand celebrations.",
+    "description": "From royal Indian weddings to intimate ceremonies, we handle venue selection, décor, catering, entertainment, and every tiny detail to make your day perfect.",
+    "image": "https://picsum.photos/seed/wedding-service/800/600",
+    "packages": ["silver", "gold", "platinum"],
+    "features": ["Venue Booking", "Custom Décor", "Bridal Mehendi & Sangeet Setup", "Photography & Videography", "Gourmet Catering", "Royal Horse & Vintage Car Entry"]
+  },
+  {
+    "id": "birthday",
+    "icon": "🎂",
+    "title": "Birthday Parties",
+    "tagline": "Aged to perfection, celebrated with imagination.",
+    "description": "Themed birthday bashes for kids and adults, complete with balloon installations, live entertainment, cake partners, and return gifts.",
+    "image": "https://picsum.photos/seed/birthday-service/800/600",
+    "packages": ["silver", "gold"],
+    "features": ["Themed Decor (Unicorn, Superhero, etc.)", "Live Entertainer (Magician/Balloon Artist)", "Premium Cake Partner (Theobroma, Sweet Truth)", "Photo Booth", "Return Gift Coordination"]
+  },
+  {
+    "id": "corporate",
+    "icon": "🏢",
+    "title": "Corporate Events",
+    "tagline": "Impress your stakeholders with flawless execution.",
+    "description": "Seminars, conferences, award nights, and team‑building retreats planned with corporate precision. We handle AV, branding, and VIP management.",
+    "image": "https://picsum.photos/seed/corporate-service/800/600",
+    "packages": ["silver", "gold", "platinum"],
+    "features": ["Venue & Stage Design", "Audio‑Visual Production", "Branding & Signage", "Delegate Registration", "Catering & Cocktails", "Celebrity Speaker / Host Management"]
+  },
+  {
+    "id": "school",
+    "icon": "🎓",
+    "title": "School & College Events",
+    "tagline": "Campus energy, managed flawlessly.",
+    "description": "Annual days, freshers parties, farewells, and sports meets – we bring youthful vibes with safe, budget‑friendly event solutions.",
+    "image": "https://picsum.photos/seed/school-service/800/600",
+    "packages": ["silver", "gold"],
+    "features": ["Stage & Sound Setup", "Cultural Performance Management", "Trophy & Award Coordination", "Food Stalls & Canteen Setup", "Security & Crowd Control"]
+  },
+  {
+    "id": "concert",
+    "icon": "🎤",
+    "title": "Concert Management",
+    "tagline": "Lights, sound, action – we orchestrate the show.",
+    "description": "End‑to‑end concert production including stage design, line‑array sound, intelligent lighting, artist hospitality, and crowd management.",
+    "image": "https://picsum.photos/seed/concert-service/800/600",
+    "packages": ["gold", "platinum"],
+    "features": ["Stage Fabrication", "Line Array Sound System", "Intelligent Lighting & SFX", "Artist Rider Management", "Security & Barricading", "Live Streaming Setup"]
+  }
+]

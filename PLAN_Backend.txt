@@ -1,0 +1,96 @@
+## 🧠 Backend Plan for EVENTIX
+
+We’ll build a lightweight **Flask** backend that acts as the API layer for the existing frontend. Instead of hardcoded JSON fetches, the frontend can optionally be switched to call `/api/...` endpoints. The backend will also handle dynamic features like contact form submissions, newsletter signups, quote generation, and a future admin panel.
+
+All data remains stored in **JSON files** (the ones you already created inside `data/`), so no SQL database is required. The backend will read/write those files through simple model functions.
+
+---
+
+### 📁 Final Backend Folder Structure
+
+```
+backend/
+├── app.py                  # App factory, CORS, config
+├── config.py               # Settings (paths, email, etc.)
+├── requirements.txt        # Flask, flask-cors, etc.
+├── routes/
+│   ├── __init__.py
+│   ├── api.py              # Public data endpoints (services, packages, …)
+│   ├── contact.py          # Contact form submission
+│   ├── newsletter.py       # Newsletter subscription
+│   ├── quotes.py           # Quote request / budget estimator
+│   └── admin.py            # Admin dashboard (future)
+├── models/
+│   ├── __init__.py
+│   └── json_store.py       # Generic JSON read/write helpers
+├── utils/
+│   ├── email.py            # Sending emails (contact confirmations)
+│   └── pdf.py              # PDF quote generation (future)
+└── database/                # Not used directly; we reference ../data/
+```
+
+> The `data/` folder stays at the project root (shared with frontend). The backend reads from `../data/`.
+
+---
+
+### 🔧 Core Components
+
+#### 1. `app.py`
+- Creates the Flask app.
+- Enables CORS (so the frontend can call APIs from different ports).
+- Registers blueprints for all route modules.
+- Defines a simple health‑check route.
+
+#### 2. `config.py`
+- Constants like `DATA_DIR = '../data'`, email SMTP settings, secret keys.
+
+#### 3. Routes
+
+| Module | Endpoints | Purpose |
+|--------|-----------|---------|
+| `api.py` | `GET /api/services`<br>`GET /api/packages`<br>`GET /api/portfolio`<br>`GET /api/testimonials`<br>`GET /api/blogs`<br>`GET /api/team` | Serve the static JSON data. The frontend can switch from `fetch('data/x.json')` to these URLs. |
+| `contact.py` | `POST /api/contact` | Receives contact form data, validates, saves to a JSON file (e.g., `data/enquiries.json`), sends email notification. |
+| `newsletter.py` | `POST /api/newsletter` | Stores subscriber email in `data/subscribers.json`. |
+| `quotes.py` | `POST /api/quote` | Receives budget estimator inputs, calculates on server side, returns estimated budget and saves enquiry. |
+| `admin.py` | `GET /admin`<br>`POST /admin/login` | Protected dashboard (future) to view enquiries, subscribers, etc. |
+
+#### 4. Models (`json_store.py`)
+- `read_json(filename)` – loads a JSON file from `DATA_DIR`.
+- `write_json(filename, data)` – writes to a JSON file.
+- `append_to_json(filename, new_entry)` – appends an entry to a JSON array (for enquiries, subscribers).
+
+#### 5. Utilities
+- `email.py`: uses Flask‑Mail or `smtplib` to send emails (e.g., auto‑reply to contact form).
+- `pdf.py`: (later) generate PDF quotations using WeasyPrint or ReportLab.
+
+---
+
+### 🔄 How the Frontend Would Transition
+Currently the frontend uses:
+```javascript
+fetch('data/services.json')
+```
+To switch to the backend, you’d simply change the URL to:
+```javascript
+fetch('http://localhost:5000/api/services')
+```
+No other changes required. This makes the project ready for production, where JSON files are served securely.
+
+---
+
+### 🚀 Running the Backend
+1. Install dependencies: `pip install -r requirements.txt`
+2. Run: `python app.py` → starts on `http://localhost:5000`
+3. The frontend can be served separately (e.g., Live Server) and make requests to the backend.
+
+---
+
+### 🛡️ Future Admin Features (Phase 2)
+- Login with JWT or session.
+- Dashboard showing enquiry statistics, subscriber count.
+- CRUD operations on events, services, etc. (read/write JSON files).
+- Export enquiries as CSV.
+
+---
+
+This plan keeps everything simple, uses only JSON, and plugs directly into your existing frontend. Shall I now generate the code files for **Phase 1** (app.py, config, all routes, json_store model, and the necessary frontend fetch adjustments)?

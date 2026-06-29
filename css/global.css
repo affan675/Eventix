@@ -1,0 +1,69 @@
+/* global.css – Base overrides and brand-wide utilities */
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for luxury feel */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b8922e;
+}
+
+/* Focus ring using gold */
+*:focus-visible {
+  outline: 2px solid #D4AF37;
+  outline-offset: 2px;
+}
+
+/* Transition defaults for interactive elements */
+a, button {
+  transition: all 0.3s ease;
+}
+
+/* Tailwind prose overrides for blog */
+.prose h2 {
+  color: #7B2CBF;
+  font-family: 'Poppins', sans-serif;
+  margin-top: 1.5em;
+}
+.prose p {
+  margin-bottom: 1em;
+  line-height: 1.8;
+}
+
+/* Custom aspect ratio container for video iframe */
+.aspect-w-16 {
+  position: relative;
+  padding-bottom: 56.25%;
+}
+.aspect-w-16 iframe {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+/* Dark mode overrides (if theme toggle is used) */
+.dark {
+  background-color: #0B0C10;
+  color: #f8f8f8;
+}
+.dark .bg-white {
+  background-color: #1a1a1a !important;
+}
+.dark .text-midnight {
+  color: #f8f8f8 !important;
+}
+.dark .bg-gray-50 {
+  background-color: #2a2a2a !important;
+}

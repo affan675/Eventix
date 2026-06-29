@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget Estimator — EVENTIX</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0B0C10',
+            gold: '#D4AF37',
+            purple: { accent: '#7B2CBF' },
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/estimator.css">
+</head>
+<body class="font-body bg-white text-midnight">
+  <div id="header"></div>
+
+  <section class="py-20 px-6 md:px-20 bg-gray-50">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="font-heading text-5xl md:text-6xl font-bold text-center mb-8">🧮 Budget Estimator</h1>
+      <p class="text-center text-lg text-gray-600 mb-12">Select your preferences and get an instant estimated budget for your dream event.</p>
+
+      <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Event Type -->
+          <div>
+            <label class="block font-semibold text-midnight mb-2">🎭 Event Type</label>
+            <select id="eventType" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gold focus:border-gold">
+              <option value="wedding">💍 Wedding</option>
+              <option value="birthday">🎂 Birthday</option>
+              <option value="corporate">🏢 Corporate</option>
+              <option value="school">🎓 School</option>
+              <option value="concert">🎤 Concert</option>
+            </select>
+          </div>
+          <!-- Guests -->
+          <div>
+            <label class="block font-semibold text-midnight mb-2">👥 Number of Guests</label>
+            <input type="number" id="guests" min="10" max="5000" value="100" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gold focus:border-gold">
+          </div>
+          <!-- Decoration Level -->
+          <div>
+            <label class="block font-semibold text-midnight mb-2">🌸 Decoration Level</label>
+            <select id="decoration" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gold focus:border-gold">
+              <option value="basic">Basic</option>
+              <option value="premium">Premium</option>
+              <option value="luxury">Luxury</option>
+            </select>
+          </div>
+          <!-- Photography -->
+          <div>
+            <label class="block font-semibold text-midnight mb-2">📸 Photography</label>
+            <select id="photography" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gold focus:border-gold">
+              <option value="basic">Basic (4 hours)</option>
+              <option value="full">Full Day + Videography</option>
+              <option value="cinematic">Cinematic Drone + Album</option>
+            </select>
+          </div>
+          <!-- Catering -->
+          <div>
+            <label class="block font-semibold text-midnight mb-2">🍽️ Catering</label>
+            <select id="catering" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gold focus:border-gold">
+              <option value="coord">Coordination Only</option>
+              <option value="standard">Standard Buffet</option>
+              <option value="gourmet">Gourmet Multi-Cuisine</option>
+            </select>
+          </div>
+          <!-- Music / Entertainment -->
+          <div>
+            <label class="block font-semibold text-midnight mb-2">🎵 Music & Entertainment</label>
+            <select id="music" class="w-full p-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gold focus:border-gold">
+              <option value="none">None</option>
+              <option value="dj">DJ</option>
+              <option value="band">Live Band</option>
+              <option value="artist">Celebrity Artist</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-10 text-center">
+          <p class="text-2xl font-bold text-midnight">Estimated Budget: <span id="estimateDisplay" class="text-gold text-4xl font-heading">₹0</span></p>
+          <p class="text-gray-500 mt-2">*Prices are indicative and may vary based on specific requirements.</p>
+          <a href="contact.html" class="mt-6 inline-block bg-gold text-midnight px-8 py-3 rounded-full font-semibold hover:scale-105 transition-transform shadow-lg">Get Detailed Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+  <script src="js/fetch.js"></script>
+  <script>
+    // Simple budget calculation logic
+    const basePrices = {
+      wedding: 100000,
+      birthday: 50000,
+      corporate: 80000,
+      school: 40000,
+      concert: 150000
+    };
+    const guestFactor = 500; // per guest beyond 50
+    const decorationMultiplier = { basic: 1, premium: 1.5, luxury: 2.5 };
+    const photographyAdd = { basic: 0, full: 30000, cinematic: 80000 };
+    const cateringAdd = { coord: 0, standard: 20000, gourmet: 60000 };
+    const musicAdd = { none: 0, dj: 15000, band: 40000, artist: 100000 };
+
+    function updateEstimate() {
+      const type = document.getElementById('eventType').value;
+      let guests = parseInt(document.getElementById('guests').value) || 50;
+      const decoration = document.getElementById('decoration').value;
+      const photography = document.getElementById('photography').value;
+      const catering = document.getElementById('catering').value;
+      const music = document.getElementById('music').value;
+
+      let total = basePrices[type];
+      total *= decorationMultiplier[decoration];
+      if (guests > 50) total += (guests - 50) * guestFactor;
+      total += photographyAdd[photography];
+      total += cateringAdd[catering];
+      total += musicAdd[music];
+
+      document.getElementById('estimateDisplay').innerText = '₹' + total.toLocaleString('en-IN');
+    }
+
+    document.querySelectorAll('select, input').forEach(el => el.addEventListener('change', updateEstimate));
+    window.addEventListener('load', updateEstimate);
+  </script>
+</body>
+</html>

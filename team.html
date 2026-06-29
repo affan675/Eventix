@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Team — EVENTIX</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0B0C10',
+            gold: '#D4AF37',
+            purple: { accent: '#7B2CBF' },
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/team.css">
+</head>
+<body class="font-body bg-white text-midnight">
+  <div id="header"></div>
+
+  <section class="py-20 px-6 md:px-20">
+    <h1 class="font-heading text-5xl md:text-6xl font-bold text-center mb-8">👥 Meet Our Team</h1>
+    <p class="text-center text-lg text-gray-600 max-w-3xl mx-auto mb-16">The creative minds and dedicated professionals behind every unforgettable EVENTIX experience.</p>
+
+    <!-- Dynamic team grid -->
+    <div id="teamGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 max-w-7xl mx-auto">
+      <p class="col-span-full text-center text-gray-500">Loading team...</p>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+  <script src="js/fetch.js"></script>
+  <script>
+    (async function() {
+      const grid = document.getElementById('teamGrid');
+      try {
+        const res = await fetch('data/team.json');
+        if (!res.ok) throw new Error('Failed to load team data');
+        const team = await res.json();
+
+        grid.innerHTML = team.map(member => `
+          <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:-translate-y-2 transition-transform">
+            <img src="${member.photo}" alt="${member.name}" class="w-full h-64 object-cover" loading="lazy">
+            <div class="p-6 text-center">
+              <h3 class="font-heading text-xl font-semibold">${member.name}</h3>
+              <p class="text-purple-accent font-medium">${member.role}</p>
+              <p class="text-gray-600 mt-2">${member.bio}</p>
+              <div class="mt-4 flex flex-wrap justify-center gap-2">
+                ${member.skills.map(skill => `<span class="bg-gold/20 text-gold px-2 py-1 rounded-full text-xs">${skill}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } catch (error) {
+        grid.innerHTML = '<p class="col-span-full text-center text-red-500">Failed to load team. Please try again later.</p>';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>

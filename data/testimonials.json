@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "name": "Priya & Arjun",
+    "event": "Wedding",
+    "rating": 5,
+    "image": "https://picsum.photos/seed/client1/200/200",
+    "text": "EVENTIX turned our wedding into a fairy tale! Every detail was perfect – from the floral mandap to the surprise fireworks. Our guests still talk about it!"
+  },
+  {
+    "id": 2,
+    "name": "Rohit Mehta",
+    "event": "Corporate Gala",
+    "rating": 5,
+    "image": "https://picsum.photos/seed/client2/200/200",
+    "text": "Outstanding corporate event management. Flawless execution, seamless AV, and fantastic catering. Our annual awards night was a grand success."
+  },
+  {
+    "id": 3,
+    "name": "Ananya Sharma",
+    "event": "Birthday Party",
+    "rating": 5,
+    "image": "https://picsum.photos/seed/client3/200/200",
+    "text": "My daughter's unicorn birthday was magical! The decorations were beyond beautiful and the team handled even the tiniest tantrums with a smile."
+  },
+  {
+    "id": 4,
+    "name": "DJ Nite Crew",
+    "event": "Concert",
+    "rating": 5,
+    "image": "https://picsum.photos/seed/client4/200/200",
+    "text": "World‑class production! The sound was crisp, lighting on point, and backstage hospitality made our artist feel like a rockstar."
+  },
+  {
+    "id": 5,
+    "name": "Siddharth College",
+    "event": "Freshers Party",
+    "rating": 4,
+    "image": "https://picsum.photos/seed/client5/200/200",
+    "text": "EVENTIX brought the campus energy we wanted. Budget‑friendly yet grand. Only wish the photo booth queue was shorter!"
+  }
+]

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — EVENTIX</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0B0C10',
+            gold: '#D4AF37',
+            purple: { accent: '#7B2CBF' },
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+</head>
+<body class="font-body bg-white text-midnight">
+  <div id="header"></div>
+
+  <!-- About Hero -->
+  <section class="py-20 px-6 md:px-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto">
+      <h1 class="font-heading text-5xl md:text-6xl font-bold text-center mb-12">✨ About EVENTIX</h1>
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <img src="https://picsum.photos/seed/about-eventix/800/600" alt="Our Team" class="rounded-2xl shadow-xl w-full">
+        <div>
+          <h2 class="font-heading text-3xl font-semibold mb-6">Our Journey of Excellence</h2>
+          <p class="text-gray-700 mb-4 text-lg">Since 2018, EVENTIX has been redefining event management with a blend of creativity and meticulous planning. What started as a small team of dreamers has grown into a 35-member powerhouse, delivering over 500 events across India.</p>
+          <p class="text-gray-700 text-lg">We believe every moment deserves to be celebrated with perfection, and our work reflects that passion.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="py-20 px-6 md:px-20">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
+      <div class="bg-white p-10 rounded-2xl shadow-lg text-center">
+        <span class="text-5xl">🎯</span>
+        <h3 class="font-heading text-2xl font-semibold mt-4 mb-4">Our Mission</h3>
+        <p class="text-gray-600">To transform your vision into reality by providing seamless, innovative, and budget-friendly event solutions.</p>
+      </div>
+      <div class="bg-white p-10 rounded-2xl shadow-lg text-center">
+        <span class="text-5xl">🔭</span>
+        <h3 class="font-heading text-2xl font-semibold mt-4 mb-4">Our Vision</h3>
+        <p class="text-gray-600">To become India's most trusted event partner, known for creating extraordinary experiences that last a lifetime.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="py-20 px-6 md:px-20 bg-gray-50">
+    <h2 class="font-heading text-4xl md:text-5xl font-semibold text-center mb-16">Our Milestones</h2>
+    <div class="max-w-4xl mx-auto relative">
+      <!-- vertical line -->
+      <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-gold hidden md:block"></div>
+      <div class="space-y-12">
+        <div class="flex items-center flex-col md:flex-row">
+          <div class="md:w-1/2 md:pr-12 md:text-right mb-4 md:mb-0">
+            <h4 class="font-heading text-2xl font-semibold text-purple-accent">2018</h4>
+            <p>Founded with a small team and big dreams.</p>
+          </div>
+          <div class="w-10 h-10 bg-purple-accent rounded-full flex items-center justify-center text-white shadow-lg">🚀</div>
+          <div class="md:w-1/2 md:pl-12"></div>
+        </div>
+        <div class="flex items-center flex-col md:flex-row-reverse">
+          <div class="md:w-1/2 md:pl-12 mb-4 md:mb-0">
+            <h4 class="font-heading text-2xl font-semibold text-purple-accent">2020</h4>
+            <p>Expanded to corporate events, 100+ events milestone.</p>
+          </div>
+          <div class="w-10 h-10 bg-purple-accent rounded-full flex items-center justify-center text-white shadow-lg">🏢</div>
+          <div class="md:w-1/2 md:pr-12"></div>
+        </div>
+        <div class="flex items-center flex-col md:flex-row">
+          <div class="md:w-1/2 md:pr-12 md:text-right mb-4 md:mb-0">
+            <h4 class="font-heading text-2xl font-semibold text-purple-accent">2022</h4>
+            <p>Launched nationwide operations, 500+ events.</p>
+          </div>
+          <div class="w-10 h-10 bg-purple-accent rounded-full flex items-center justify-center text-white shadow-lg">🌍</div>
+          <div class="md:w-1/2 md:pl-12"></div>
+        </div>
+        <div class="flex items-center flex-col md:flex-row-reverse">
+          <div class="md:w-1/2 md:pl-12 mb-4 md:mb-0">
+            <h4 class="font-heading text-2xl font-semibold text-purple-accent">2025</h4>
+            <p>Award-winning event management company.</p>
+          </div>
+          <div class="w-10 h-10 bg-purple-accent rounded-full flex items-center justify-center text-white shadow-lg">🏆</div>
+          <div class="md:w-1/2 md:pr-12"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+  <script src="js/fetch.js"></script>
+</body>
+</html>

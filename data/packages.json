@@ -1,0 +1,53 @@
+[
+  {
+    "id": "silver",
+    "name": "Silver",
+    "icon": "🥈",
+    "badge": "",
+    "price": 150000,
+    "description": "Ideal for intimate gatherings with essential event services.",
+    "features": [
+      "Basic Decoration",
+      "Photography (4 hours)",
+      "Food Coordination",
+      "Basic Lighting",
+      "1 Dedicated Event Manager"
+    ],
+    "notIncluded": ["Videography", "Live Entertainment", "Premium Decor"]
+  },
+  {
+    "id": "gold",
+    "name": "Gold",
+    "icon": "🥇",
+    "badge": "Popular",
+    "price": 300000,
+    "description": "Our most chosen package – perfect for medium‑scale celebrations.",
+    "features": [
+      "Premium Decoration",
+      "Photography + Videography (Full Day)",
+      "Catering Coordination",
+      "DJ or Live Band",
+      "Advanced Lighting",
+      "2 Event Managers"
+    ],
+    "notIncluded": ["Celebrity Artist", "Cinematic Drone Shoot"]
+  },
+  {
+    "id": "platinum",
+    "name": "Platinum",
+    "icon": "💎",
+    "badge": "Luxury",
+    "price": 550000,
+    "description": "For those who want a truly opulent, all‑inclusive experience.",
+    "features": [
+      "Luxury Decor with Fresh Florals",
+      "Full Photography + Cinematic Video + Drone",
+      "Gourmet Multi‑Cuisine Catering",
+      "Celebrity Artist / Performer",
+      "Intelligent Lighting & Special Effects",
+      "4 Dedicated Event Experts",
+      "24/7 Concierge Service"
+    ],
+    "notIncluded": []
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "title": "Top 10 Wedding Trends for 2026",
+    "category": "wedding",
+    "date": "2026-06-10",
+    "image": "https://picsum.photos/seed/blog1/600/400",
+    "excerpt": "From eco‑friendly décor to micro‑weddings with grandeur, discover what's hot this season.",
+    "author": "Affan Adil"
+  },
+  {
+    "id": 2,
+    "title": "How to Plan a Budget‑Friendly Corporate Gala",
+    "category": "corporate",
+    "date": "2026-05-28",
+    "image": "https://picsum.photos/seed/blog2/600/400",
+    "excerpt": "Practical tips to impress stakeholders without overspending.",
+    "author": "Meera Patel"
+  },
+  {
+    "id": 3,
+    "title": "5 Stunning DIY Decoration Ideas for Small Events",
+    "category": "decor",
+    "date": "2026-05-15",
+    "image": "https://picsum.photos/seed/blog3/600/400",
+    "excerpt": "Simple yet elegant hacks you can do yourself for intimate gatherings.",
+    "author": "Priya Singh"
+  },
+  {
+    "id": 4,
+    "title": "Wedding Budget Breakdown: Where to Spend & Save",
+    "category": "budget",
+    "date": "2026-04-30",
+    "image": "https://picsum.photos/seed/blog4/600/400",
+    "excerpt": "Allocate your wedding budget wisely for maximum impact.",
+    "author": "Rohan Desai"
+  },
+  {
+    "id": 5,
+    "title": "Choosing the Perfect Venue: A Complete Guide",
+    "category": "wedding",
+    "date": "2026-04-10",
+    "image": "https://picsum.photos/seed/blog5/600/400",
+    "excerpt": "Indoor vs outdoor, budget vs luxury – find your dream venue.",
+    "author": "Vikram Joshi"
+  }
+]

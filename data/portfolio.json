@@ -1,0 +1,83 @@
+[
+  {
+    "id": 1,
+    "category": "wedding",
+    "title": "Royal Palace Wedding",
+    "image": "https://picsum.photos/seed/port-wed1/800/600",
+    "budget": "₹5,00,000+",
+    "clientReview": "A dream come true! Everything was regal and elegant.",
+    "rating": 5
+  },
+  {
+    "id": 2,
+    "category": "wedding",
+    "title": "Beachside Vows",
+    "image": "https://picsum.photos/seed/port-wed2/800/600",
+    "budget": "₹3,50,000+",
+    "clientReview": "The sunset ceremony was straight out of a movie. Breathtaking!",
+    "rating": 5
+  },
+  {
+    "id": 3,
+    "category": "birthday",
+    "title": "Unicorn Themed 5th Birthday",
+    "image": "https://picsum.photos/seed/port-bday1/800/600",
+    "budget": "₹1,20,000+",
+    "clientReview": "My little one felt like a princess. The cake and decor were perfect!",
+    "rating": 5
+  },
+  {
+    "id": 4,
+    "category": "birthday",
+    "title": "Retro Bollywood 30th Bash",
+    "image": "https://picsum.photos/seed/port-bday2/800/600",
+    "budget": "₹2,00,000+",
+    "clientReview": "Danced all night! The retro setup and photo props were a hit.",
+    "rating": 4
+  },
+  {
+    "id": 5,
+    "category": "corporate",
+    "title": "Annual Awards Ceremony",
+    "image": "https://picsum.photos/seed/port-corp1/800/600",
+    "budget": "₹8,00,000+",
+    "clientReview": "Our CEO was impressed. Stellar stage and AV production.",
+    "rating": 5
+  },
+  {
+    "id": 6,
+    "category": "corporate",
+    "title": "Product Launch – TechNext",
+    "image": "https://picsum.photos/seed/port-corp2/800/600",
+    "budget": "₹6,50,000+",
+    "clientReview": "The futuristic theme and hologram entry created immense buzz.",
+    "rating": 5
+  },
+  {
+    "id": 7,
+    "category": "school",
+    "title": "College Freshers 2025",
+    "image": "https://picsum.photos/seed/port-school1/800/600",
+    "budget": "₹2,80,000+",
+    "clientReview": "High‑energy event! The silent disco was a genius idea.",
+    "rating": 4
+  },
+  {
+    "id": 8,
+    "category": "concert",
+    "title": "Indie Music Night",
+    "image": "https://picsum.photos/seed/port-concert1/800/600",
+    "budget": "₹10,00,000+",
+    "clientReview": "Flawless audio and spectacular light show. Felt like an international festival.",
+    "rating": 5
+  },
+  {
+    "id": 9,
+    "category": "concert",
+    "title": "EDM Fest 2025",
+    "image": "https://picsum.photos/seed/port-concert2/800/600",
+    "budget": "₹15,00,000+",
+    "clientReview": "The stage design and LED walls were mind‑blowing. World‑class!",
+    "rating": 5
+  }
+]

@@ -1,0 +1,20 @@
+/* services.css – Services & Package pages custom style */
+
+/* Service detail package cards border-top color */
+.package-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.package-card:hover {
+  box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+}
+
+/* Service row alternating layout on mobile override (already handled by Tailwind flex-direction) */
+
+/* FAQ accordion (if expanded later) */
+.faq-question {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.faq-question:hover {
+  color: #D4AF37;
+}

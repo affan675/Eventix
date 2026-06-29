@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — EVENTIX</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0B0C10',
+            gold: '#D4AF37',
+            purple: { accent: '#7B2CBF' },
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/portfolio.css">
+</head>
+<body class="font-body bg-white text-midnight">
+  <div id="header"></div>
+
+  <section class="py-20 px-6 md:px-20">
+    <h1 class="font-heading text-5xl md:text-6xl font-bold text-center mb-12">📷 Our Portfolio</h1>
+
+    <!-- Filter Buttons -->
+    <div class="flex flex-wrap justify-center gap-3 mb-12" id="filterButtons">
+      <button class="filter-btn active px-6 py-2 rounded-full border border-gold bg-gold text-midnight font-semibold transition" data-filter="all">All</button>
+      <button class="filter-btn px-6 py-2 rounded-full border border-gold text-midnight hover:bg-gold transition" data-filter="wedding">💍 Wedding</button>
+      <button class="filter-btn px-6 py-2 rounded-full border border-gold text-midnight hover:bg-gold transition" data-filter="birthday">🎂 Birthday</button>
+      <button class="filter-btn px-6 py-2 rounded-full border border-gold text-midnight hover:bg-gold transition" data-filter="corporate">🏢 Corporate</button>
+      <button class="filter-btn px-6 py-2 rounded-full border border-gold text-midnight hover:bg-gold transition" data-filter="school">🎓 School</button>
+      <button class="filter-btn px-6 py-2 rounded-full border border-gold text-midnight hover:bg-gold transition" data-filter="concert">🎤 Concert</button>
+    </div>
+
+    <!-- Gallery Grid – will be populated dynamically -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto" id="portfolioContainer">
+      <p class="col-span-full text-center text-gray-500">Loading portfolio...</p>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+  <script src="js/fetch.js"></script>
+  <script>
+    (async function() {
+      const container = document.getElementById('portfolioContainer');
+      try {
+        const res = await fetch('data/portfolio.json');
+        if (!res.ok) throw new Error('Failed to load portfolio');
+        const portfolio = await res.json();
+
+        // Render all items
+        const renderItems = (items) => {
+          container.innerHTML = items.length === 0
+            ? '<p class="col-span-full text-center text-gray-500">No items found.</p>'
+            : items.map(item => `
+              <div class="portfolio-item bg-white rounded-2xl overflow-hidden shadow-lg transition-transform hover:scale-[1.02]" data-category="${item.category}">
+                <img src="${item.image}" alt="${item.title}" class="w-full h-56 object-cover">
+                <div class="p-5">
+                  <h4 class="font-heading text-xl font-semibold text-purple-accent">${item.title}</h4>
+                  <p class="text-gray-600">Budget: ${item.budget} | ${'⭐'.repeat(item.rating)}</p>
+                </div>
+              </div>
+            `).join('');
+        };
+
+        // Initial render
+        renderItems(portfolio);
+
+        // Filter functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        filterButtons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            filterButtons.forEach(b => b.classList.remove('bg-gold', 'text-midnight', 'active'));
+            btn.classList.add('bg-gold', 'text-midnight', 'active');
+            const filter = btn.dataset.filter;
+            const filtered = filter === 'all' ? portfolio : portfolio.filter(item => item.category === filter);
+            renderItems(filtered);
+          });
+        });
+
+        // Lightbox for images (delegated)
+        container.addEventListener('click', (e) => {
+          if (e.target.tagName === 'IMG') {
+            const overlay = document.createElement('div');
+            overlay.className = 'fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4';
+            overlay.innerHTML = `<img src="${e.target.src}" class="max-w-full max-h-full rounded-xl shadow-2xl">`;
+            overlay.addEventListener('click', () => overlay.remove());
+            document.body.appendChild(overlay);
+          }
+        });
+
+      } catch (error) {
+        container.innerHTML = '<p class="col-span-full text-center text-red-500">Failed to load portfolio. Please try again later.</p>';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>
